@@ -1,0 +1,16 @@
+{
+  "name": "ezybot-ezyknot-careers",
+  "version": "1.0.0",
+  "description": "EzyBot - AI-Powered Student Counsellor & Embeddable Chatbot Widget for EzyKnot Careers",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:embed": "npm --prefix frontend run build:embed",
+    "build": "npm --prefix frontend run build && npm --prefix frontend run build:embed",
+    "start": "npm --prefix backend start",
+    "test:smoke": "node tests/api-smoke-test.mjs"
+  }
+}

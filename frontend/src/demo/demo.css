@@ -1,0 +1,186 @@
+/* Minimal preview host styling — NOT the production EzyKnot website */
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  background: #faf8f4;
+  color: #102860;
+}
+
+.demo-page {
+  min-height: 100vh;
+}
+
+.demo-nav {
+  position: sticky;
+  top: 0;
+  background: rgba(250, 248, 244, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #e6dfd3;
+}
+
+.demo-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.demo-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.demo-brand-fallback {
+  font-weight: 800;
+  font-size: 20px;
+  color: #102860;
+}
+
+.demo-brand {
+  text-decoration: none;
+}
+
+.demo-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f3ede2;
+  color: #102860;
+  border: 1px solid #d3c9b8;
+}
+
+.demo-hero {
+  background: linear-gradient(135deg, #102860 0%, #0b1f4d 100%);
+  color: #ffffff;
+  padding: 72px 24px;
+  border-bottom: 3px solid #f4a100;
+}
+
+.demo-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.demo-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(244, 161, 0, 0.16);
+  color: #ffd06b;
+  border: 1px solid rgba(244, 161, 0, 0.4);
+  margin-bottom: 18px;
+}
+
+.demo-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.demo-hero h1 span {
+  color: #f4a100;
+}
+
+.demo-hero p {
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0 0 28px;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.demo-btn-primary,
+.demo-btn-secondary {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 999px;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.demo-btn-primary {
+  background: #f4a100;
+  color: #102860;
+}
+
+.demo-btn-primary:hover {
+  background: #d98e00;
+  transform: translateY(-1px);
+}
+
+.demo-btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.demo-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.demo-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px 24px 110px;
+}
+
+.demo-main h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  color: #102860;
+}
+
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.demo-card {
+  background: #ffffff;
+  border: 1px solid #e6dfd3;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(16, 40, 96, 0.05);
+}
+
+.demo-card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #102860;
+}
+
+.demo-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.demo-note {
+  margin-top: 28px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.demo-note code {
+  background: #f3ede2;
+  color: #102860;
+  padding: 2px 6px;
+  border-radius: 5px;
+}

@@ -1,0 +1,827 @@
+/* =====================================================================
+ * frontend/src/styles/ezybot.css
+ *
+ * Scoped design system for EzyBot — tailored to match EzyKnot Careers
+ * (https://www.ezyknotcareers.com/) exact brand colors & typography:
+ *   • Deep Navy Primary: #102860 (hover #1d3f8f, dark #0b1f4d)
+ *   • Warm Amber Accent: #f4a100 (hover #d98e00)
+ *   • Warm Cream Canvas: #faf8f4 (soft surface #f3ede2, border #e6dfd3)
+ *
+ * Every class uses the `ezb-` prefix AND inside the embed script this CSS
+ * runs inside a Shadow DOM, so it can never interfere with host website styles.
+ * ===================================================================== */
+
+.ezb-root {
+  --ezb-navy: #102860;
+  --ezb-navy-dark: #0b1f4d;
+  --ezb-navy-hover: #1d3f8f;
+  --ezb-amber: #f4a100;
+  --ezb-amber-hover: #d98e00;
+  --ezb-amber-soft: #fff6df;
+  --ezb-cream: #faf8f4;
+  --ezb-surface-muted: #f3ede2;
+  --ezb-white: #ffffff;
+  --ezb-border: #e6dfd3;
+  --ezb-border-strong: #d3c9b8;
+  --ezb-text: #102860;
+  --ezb-body: #334155;
+  --ezb-muted: #64748b;
+  --ezb-success: #16a34a;
+  --ezb-danger: #dc2626;
+  --ezb-danger-bg: #fef2f2;
+  --ezb-danger-border: #fecaca;
+  --ezb-shadow: 0 20px 55px rgba(11, 31, 77, 0.24), 0 4px 16px rgba(11, 31, 77, 0.12);
+  --ezb-font: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: var(--ezb-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ezb-body);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ezb-root *,
+.ezb-root *::before,
+.ezb-root *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* ---------------------------------------------------------------------
+ * Floating Launcher Button (bottom-right)
+ * --------------------------------------------------------------------- */
+.ezb-launcher-wrap {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ezb-launcher-pill {
+  background: var(--ezb-navy);
+  color: var(--ezb-white);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(16, 40, 96, 0.22);
+  border: 1px solid rgba(244, 161, 0, 0.35);
+  white-space: nowrap;
+  cursor: pointer;
+  animation: ezbFadeSlideLeft 0.35s ease;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ezb-launcher-pill:hover {
+  transform: translateY(-2px);
+  background: var(--ezb-navy-hover);
+}
+
+.ezb-launcher-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 161, 0, 0.55);
+  background: linear-gradient(135deg, var(--ezb-navy) 0%, var(--ezb-navy-dark) 100%);
+  color: var(--ezb-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(16, 40, 96, 0.38);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  outline: none;
+}
+
+.ezb-launcher-btn::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 161, 0, 0.45);
+  animation: ezbPulseRing 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.ezb-launcher-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 16px 36px rgba(16, 40, 96, 0.44);
+}
+
+.ezb-launcher-btn:focus-visible {
+  outline: 3px solid var(--ezb-amber);
+  outline-offset: 3px;
+}
+
+.ezb-launcher-btn.is-open::before {
+  display: none;
+}
+
+.ezb-launcher-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ezb-amber);
+  border: 2.5px solid var(--ezb-white);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  animation: ezbDotPop 1.8s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------
+ * Chat Window Container
+ * --------------------------------------------------------------------- */
+.ezb-window {
+  position: fixed;
+  right: 22px;
+  bottom: 94px;
+  z-index: 2147482999;
+  width: 404px;
+  max-width: calc(100vw - 28px);
+  height: 600px;
+  max-height: calc(100vh - 120px);
+  background: var(--ezb-cream);
+  border: 1px solid var(--ezb-border-strong);
+  border-radius: 20px;
+  box-shadow: var(--ezb-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: bottom right;
+  animation: ezbWindowOpen 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------------------------------------------------------------
+ * Header
+ * --------------------------------------------------------------------- */
+.ezb-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background: radial-gradient(circle at top right, rgba(244, 161, 0, 0.22), transparent 55%),
+    linear-gradient(135deg, var(--ezb-navy) 0%, var(--ezb-navy-dark) 100%);
+  color: var(--ezb-white);
+  border-bottom: 2px solid var(--ezb-amber);
+  flex-shrink: 0;
+}
+
+.ezb-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ezb-avatar {
+  position: relative;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.ezb-avatar-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f4a100 0%, #ffd06b 100%);
+  color: var(--ezb-navy-dark);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 10px rgba(11, 31, 77, 0.2);
+}
+
+.ezb-avatar-msg .ezb-avatar-circle {
+  background: linear-gradient(135deg, var(--ezb-navy) 0%, var(--ezb-navy-hover) 100%);
+  color: var(--ezb-amber);
+  border: 1.5px solid var(--ezb-amber);
+}
+
+.ezb-online-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid var(--ezb-navy-dark);
+}
+
+.ezb-header-info {
+  min-width: 0;
+}
+
+.ezb-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ezb-header-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ezb-white);
+  line-height: 1.2;
+}
+
+.ezb-header-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(244, 161, 0, 0.2);
+  color: #ffd06b;
+  border: 1px solid rgba(244, 161, 0, 0.4);
+}
+
+.ezb-header-status {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ezb-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex-shrink: 0;
+}
+
+.ezb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ezb-lang-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 2px;
+  margin-right: 4px;
+}
+
+.ezb-lang-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.ezb-lang-btn.is-active {
+  background: var(--ezb-amber);
+  color: var(--ezb-navy-dark);
+}
+
+.ezb-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.ezb-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--ezb-white);
+}
+
+.ezb-icon-btn:focus-visible {
+  outline: 2px solid var(--ezb-amber);
+  outline-offset: 1px;
+}
+
+/* ---------------------------------------------------------------------
+ * Body / Message Scroll Area
+ * --------------------------------------------------------------------- */
+.ezb-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+  background: linear-gradient(180deg, #faf8f4 0%, #f5f0e7 100%);
+}
+
+.ezb-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ezb-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ezb-messages::-webkit-scrollbar-thumb {
+  background: #d3c9b8;
+  border-radius: 999px;
+}
+
+.ezb-messages::-webkit-scrollbar-thumb:hover {
+  background: #b7aa94;
+}
+
+/* Subtle EzyKnot context strip inside the message area */
+.ezb-brand-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 10px 8px;
+  font-size: 11px;
+  color: var(--ezb-muted);
+}
+
+.ezb-brand-strip-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ---------------------------------------------------------------------
+ * Message Bubbles
+ * --------------------------------------------------------------------- */
+.ezb-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  animation: ezbMsgIn 0.22s ease;
+}
+
+.ezb-msg-row.is-user {
+  justify-content: flex-end;
+}
+
+.ezb-msg-row.is-assistant {
+  justify-content: flex-start;
+}
+
+.ezb-msg-col {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  min-width: 0;
+}
+
+.ezb-msg-row.is-user .ezb-msg-col {
+  align-items: flex-end;
+}
+
+.ezb-msg-row.is-assistant .ezb-msg-col {
+  align-items: flex-start;
+}
+
+.ezb-bubble {
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.52;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  box-shadow: 0 2px 6px rgba(16, 40, 96, 0.06);
+}
+
+.ezb-bubble.is-assistant {
+  background: var(--ezb-white);
+  color: var(--ezb-body);
+  border: 1px solid var(--ezb-border);
+  border-bottom-left-radius: 5px;
+}
+
+.ezb-bubble.is-user {
+  background: linear-gradient(135deg, var(--ezb-navy) 0%, #17367d 100%);
+  color: var(--ezb-white);
+  border-bottom-right-radius: 5px;
+}
+
+.ezb-bubble.is-error {
+  background: var(--ezb-danger-bg);
+  color: #991b1b;
+  border: 1px solid var(--ezb-danger-border);
+}
+
+.ezb-bubble.is-warning {
+  background: var(--ezb-amber-soft);
+  color: #78350f;
+  border: 1px solid #f59e0b;
+}
+
+.ezb-formatted-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ezb-paragraph {
+  margin: 0;
+}
+
+.ezb-list {
+  margin: 2px 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ezb-list li {
+  margin: 0;
+}
+
+.ezb-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--ezb-surface-muted);
+  color: var(--ezb-navy);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.ezb-link {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 78, 216, 0.35);
+  text-underline-offset: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.ezb-link:hover {
+  color: var(--ezb-navy);
+  text-decoration-color: var(--ezb-amber);
+}
+
+.ezb-bubble.is-user .ezb-link {
+  color: #ffd06b;
+  text-decoration-color: rgba(255, 208, 107, 0.55);
+}
+
+.ezb-msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  padding: 0 4px;
+  font-size: 10.5px;
+  color: var(--ezb-muted);
+}
+
+.ezb-copy-btn {
+  border: none;
+  background: transparent;
+  color: var(--ezb-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.ezb-msg-row:hover .ezb-copy-btn,
+.ezb-copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.ezb-copy-btn:hover {
+  color: var(--ezb-navy);
+  background: rgba(16, 40, 96, 0.08);
+}
+
+/* ---------------------------------------------------------------------
+ * Typing Indicator
+ * --------------------------------------------------------------------- */
+.ezb-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 14px;
+}
+
+.ezb-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ezb-navy);
+  opacity: 0.4;
+  animation: ezbBounce 1.2s infinite ease-in-out;
+}
+
+.ezb-typing span:nth-child(2) {
+  animation-delay: 0.16s;
+  background: var(--ezb-amber);
+}
+
+.ezb-typing span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* ---------------------------------------------------------------------
+ * Quick Suggestion Chips
+ * --------------------------------------------------------------------- */
+.ezb-suggestions {
+  padding: 6px 2px 2px;
+}
+
+.ezb-suggestions-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ezb-muted);
+  margin: 0 0 7px 2px;
+}
+
+.ezb-suggestions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ezb-chip {
+  appearance: none;
+  border: 1px solid var(--ezb-border-strong);
+  background: var(--ezb-white);
+  color: var(--ezb-navy);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.ezb-chip:hover:not(:disabled) {
+  background: var(--ezb-amber-soft);
+  border-color: var(--ezb-amber);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(244, 161, 0, 0.2);
+}
+
+.ezb-chip:focus-visible {
+  outline: 2px solid var(--ezb-amber);
+  outline-offset: 2px;
+}
+
+.ezb-chip:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------
+ * Input Composer Footer
+ * --------------------------------------------------------------------- */
+.ezb-composer-wrap {
+  flex-shrink: 0;
+  background: var(--ezb-white);
+  border-top: 1px solid var(--ezb-border);
+  padding: 10px 12px 8px;
+}
+
+.ezb-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--ezb-cream);
+  border: 1.5px solid var(--ezb-border-strong);
+  border-radius: 14px;
+  padding: 6px 6px 6px 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ezb-composer:focus-within {
+  border-color: var(--ezb-navy);
+  box-shadow: 0 0 0 3px rgba(244, 161, 0, 0.24);
+  background: var(--ezb-white);
+}
+
+.ezb-textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ezb-text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  resize: none;
+  max-height: 108px;
+  min-height: 24px;
+  padding: 4px 0;
+  outline: none;
+}
+
+.ezb-textarea::placeholder {
+  color: var(--ezb-muted);
+}
+
+.ezb-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: none;
+  background: var(--ezb-amber);
+  color: var(--ezb-navy-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.ezb-send-btn:hover:not(:disabled) {
+  background: var(--ezb-amber-hover);
+  transform: translateY(-1px);
+}
+
+.ezb-send-btn:disabled {
+  background: var(--ezb-surface-muted);
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.ezb-footer-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0 3px;
+  font-size: 10.5px;
+  color: var(--ezb-muted);
+}
+
+.ezb-char-count.is-near-limit {
+  color: var(--ezb-danger);
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+ * Animations
+ * --------------------------------------------------------------------- */
+@keyframes ezbPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes ezbDotPop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes ezbWindowOpen {
+  from {
+    opacity: 0.92;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ezbMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ezbFadeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ezbBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * Responsive Mobile Layout
+ * --------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .ezb-launcher-wrap {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .ezb-launcher-pill {
+    display: none;
+  }
+
+  .ezb-launcher-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ezb-window {
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .ezb-composer-wrap {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .ezb-msg-col {
+    max-width: 86%;
+  }
+
+  .ezb-copy-btn {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ezb-launcher-btn::before,
+  .ezb-launcher-dot,
+  .ezb-window,
+  .ezb-msg-row,
+  .ezb-typing span {
+    animation: none;
+  }
+}
