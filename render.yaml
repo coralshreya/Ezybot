@@ -1,0 +1,24 @@
+# Render Blueprint for EzyBot Backend API
+# Deploy directly from GitHub: https://dashboard.render.com/blueprints
+# Add your real GEMINI_API_KEY in the Render dashboard — NEVER put secrets in this file.
+
+services:
+  - type: web
+    name: ezybot-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: EZYKNOT_BASE_URL
+        value: https://www.ezyknotcareers.com
+      - key: ALLOWED_ORIGINS
+        value: https://www.ezyknotcareers.com,https://ezyknotcareers.com,http://localhost:5173
+      - key: GEMINI_API_KEY
+        sync: false

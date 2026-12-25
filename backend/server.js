@@ -15,6 +15,8 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { env, isGeminiConfigured } from './config/env.js';
 import { generalRateLimiter } from './middleware/rateLimiter.js';
 import chatRoutes from './routes/chatRoutes.js';
@@ -106,9 +108,14 @@ app.use((err, _req, res, _next) => {
 });
 
 // Export app for testing and start listening when executed directly
-if (process.argv[1] && process.argv[1].endsWith('server.js')) {
-  app.listen(env.port, () => {
-    console.log(`✅ EzyBot backend running on http://localhost:${env.port}`);
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  // Bind to 0.0.0.0 so cloud hosts like Render detect the listening port reliably
+  app.listen(env.port, '0.0.0.0', () => {
+    console.log(`✅ EzyBot backend running on port ${env.port}`);
     console.log(`   Gemini model: ${env.geminiModel}`);
     console.log(
       `   GEMINI_API_KEY configured: ${isGeminiConfigured() ? 'YES' : 'NO (add it to backend/.env)'}`
