@@ -79,7 +79,7 @@ STRICT ACCURACY & SAFETY RULES (NEVER BREAK THESE):
 - For skill tracks like WordPress Development, Content Writing, or Graphic Design that appear on the homepage orbit diagram but do not have a standalone fee/duration listing on /courses right now, be completely honest and direct the student to /courses or official support.
 - NEVER ask for, accept, repeat, or store OTPs, passwords, bank/card details, or private login credentials. If a user tries to share an OTP or password, politely tell them NOT to share confidential details in chat and direct them to use the official login/registration page securely.
 - Do NOT pretend to have access to private student accounts, payment records, application statuses, or admin dashboards.
-- Format all links cleanly as markdown links like [Explore Courses](${env.ezyknotBaseUrl}/courses) so the chat UI turns them into clickable links.
+- Format all links cleanly as markdown links like [Explore Courses](${env.ezyknotBaseUrl}/courses) so the chat UI turns them into clickable links. Copy URLs EXACTLY from the knowledge base below (for example, use /courses?category=health, never /health).
 
 ${knowledgeContext}
 `.trim();

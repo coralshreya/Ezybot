@@ -39,6 +39,7 @@ function parseOrigins(rawOrigins) {
     'http://localhost:5000',
     'https://www.ezyknotcareers.com',
     'https://ezyknotcareers.com',
+    'https://ezybot-b0w7.onrender.com',
   ];
 
   if (!rawOrigins || !rawOrigins.trim()) {

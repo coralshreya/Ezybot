@@ -28,20 +28,20 @@ export function DemoHostPage() {
               <span className="demo-brand-fallback">EzyKnot Careers</span>
             )}
           </a>
-          <span className="demo-badge">EzyBot Local Integration Preview</span>
+          <span className="demo-badge">Live EzyBot Demo</span>
         </div>
       </header>
 
       <section className="demo-hero">
         <div className="demo-hero-inner">
-          <span className="demo-pill">Standalone Embeddable Widget Preview</span>
+          <span className="demo-pill">AI Student Counsellor • English &amp; Hindi</span>
           <h1>
-            EzyBot for <span>EzyKnot Careers</span>
+            Meet <span>EzyBot</span> for EzyKnot Careers
           </h1>
           <p>
-            This lightweight preview mirrors EzyKnot Careers&apos; navy, amber, and cream
-            branding so you can test the floating <strong>EzyBot</strong> widget in the
-            bottom-right corner before embedding it into the live Next.js website.
+            Click the floating <strong>EzyBot</strong> button in the bottom-right corner to
+            try the live AI assistant. Ask about courses, internships, academic resources,
+            the Rank Predictor, certificate verification, or registration — in English or Hindi!
           </p>
           <div className="demo-actions">
             <a
@@ -85,8 +85,11 @@ export function DemoHostPage() {
           </div>
         </div>
         <p className="demo-note">
-          Note: To enable live AI replies locally, add your <code>GEMINI_API_KEY</code> in{' '}
-          <code>backend/.env</code> and run both the backend and frontend servers.
+          Built as a standalone, Shadow DOM-isolated widget ready to embed into{' '}
+          <a href={DEFAULT_EZYKNOT_BASE_URL} target="_blank" rel="noopener noreferrer">
+            ezyknotcareers.com
+          </a>{' '}
+          with a single <code>&lt;script&gt;</code> tag.
         </p>
       </main>
     </div>

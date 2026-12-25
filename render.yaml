@@ -19,6 +19,6 @@ services:
       - key: EZYKNOT_BASE_URL
         value: https://www.ezyknotcareers.com
       - key: ALLOWED_ORIGINS
-        value: https://www.ezyknotcareers.com,https://ezyknotcareers.com,http://localhost:5173
+        value: https://www.ezyknotcareers.com,https://ezyknotcareers.com,https://ezybot-b0w7.onrender.com,http://localhost:5173
       - key: GEMINI_API_KEY
         sync: false

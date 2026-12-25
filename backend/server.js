@@ -14,6 +14,7 @@
 
 import cors from 'cors';
 import express from 'express';
+import fs from 'fs';
 import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -21,51 +22,95 @@ import { env, isGeminiConfigured } from './config/env.js';
 import { generalRateLimiter } from './middleware/rateLimiter.js';
 import chatRoutes from './routes/chatRoutes.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Public directory holding the built EzyBot preview UI and embeddable script
+const publicDir = path.resolve(__dirname, 'public');
+const indexHtmlPath = path.join(publicDir, 'index.html');
+const embedScriptPath = path.join(publicDir, 'ezybot-widget.js');
+
 const app = express();
 
 // Trust the first reverse proxy (Render, Railway, Vercel, Nginx) so rate limiting
 // sees the real client IP address instead of the proxy's IP.
 app.set('trust proxy', 1);
 
-// Secure HTTP response headers
+// Secure HTTP response headers (allow EzyKnot logo & Google Fonts on the demo page)
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' }, // Allows embedded widget on EzyKnot domain
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        imgSrc: ["'self'", 'https://www.ezyknotcareers.com', 'data:'],
+        connectSrc: ["'self'", ...env.allowedOrigins],
+      },
+    },
   })
 );
 
-// Strict CORS configuration allowing only configured origins
-app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow server-to-server requests (curl, health checks) with no Origin header
-      if (!origin) return callback(null, true);
+// Strict CORS configuration allowing configured origins + same-origin requests
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  const host = req.headers.host;
 
-      const normalized = origin.replace(/\/+$/, '');
+  // Allow server-to-server requests (curl, health checks) and same-origin browser requests
+  if (!origin) return next();
+  try {
+    const originHost = new URL(origin).host;
+    if (host && originHost === host) {
+      return next();
+    }
+  } catch {
+    // Fall through to strict allowlist check
+  }
+
+  return cors({
+    origin(reqOrigin, callback) {
+      const normalized = (reqOrigin || '').replace(/\/+$/, '');
       if (env.allowedOrigins.includes(normalized)) {
         return callback(null, true);
       }
-
-      return callback(new Error(`Origin ${origin} is not allowed by CORS policy.`));
+      return callback(new Error(`Origin ${reqOrigin} is not allowed by CORS policy.`));
     },
     methods: ['GET', 'POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type'],
     credentials: false,
-  })
-);
+  })(req, res, next);
+});
 
 // Limit JSON payload size to prevent abuse
 app.use(express.json({ limit: '64kb' }));
 
-// General light rate limiter across all routes
+// General light rate limiter across all API routes
 app.use('/api', generalRateLimiter);
 
 // API routes
 app.use('/api', chatRoutes);
 
-// Helpful root endpoint
+// Serve the self-contained embeddable widget script publicly at /ezybot-widget.js
+app.get('/ezybot-widget.js', (_req, res, next) => {
+  if (!fs.existsSync(embedScriptPath)) return next();
+  res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  return res.sendFile(embedScriptPath);
+});
+
+// Serve the visual EzyBot live demo page when built into backend/public
+if (fs.existsSync(publicDir)) {
+  app.use(express.static(publicDir));
+}
+
+// Root & SPA fallback: serve interactive demo UI if present, otherwise API status JSON
 app.get('/', (_req, res) => {
-  res.json({
+  if (fs.existsSync(indexHtmlPath)) {
+    return res.sendFile(indexHtmlPath);
+  }
+  return res.json({
     name: 'EzyBot API — EzyKnot Careers',
     status: 'running',
     endpoints: {
